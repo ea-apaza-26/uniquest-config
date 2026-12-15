@@ -1,0 +1,67 @@
+server:
+  port: 8080
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - http://localhost:4200
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders:
+                  - Content-Type
+                  - Authorization
+                  - X-Request-Id
+                  - X-Client
+                exposedHeaders:
+                  - X-Gateway
+                allowCredentials: true
+                maxAge: 3600
+          default-filters:
+            - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+            - AddResponseHeader=X-Gateway, ms-gateway-server
+          discovery:
+            locator:
+              enabled: false          # solo se exponen las rutas de abajo (las /interno/** quedan ocultas)
+          routes:
+            - id: ms-suscripciones
+              uri: lb://ms-suscripciones
+              predicates:
+                - Path=/plan/**,/suscripcion/**
+            - id: ms-compras
+              uri: lb://ms-compras
+              predicates:
+                - Path=/compra/**
+            - id: ms-pagos
+              uri: lb://ms-pagos
+              predicates:
+                - Path=/pago/**
+            - id: ms-contenidos
+              uri: lb://ms-contenidos
+              predicates:
+                - Path=/curso/**
+            - id: ms-aulas
+              uri: lb://ms-aulas
+              predicates:
+                - Path=/aula/**
+            - id: ms-entrenamiento
+              uri: lb://ms-entrenamiento
+              predicates:
+                - Path=/entrenamiento/**
