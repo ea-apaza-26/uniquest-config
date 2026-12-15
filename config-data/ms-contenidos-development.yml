@@ -1,0 +1,22 @@
+server:
+  port: 8094
+  error:
+    include-message: always
+
+springdoc:
+  swagger-ui:
+    path: /doc/swagger-ui.html
+
+spring:
+  mongodb:                      # Spring Boot 4
+    uri: mongodb://localhost:27017/uq_contenidos
+  data:
+    mongodb:                    # nombre anterior, se deja por compatibilidad
+      uri: mongodb://localhost:27017/uq_contenidos
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
